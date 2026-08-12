@@ -1,0 +1,69 @@
+{
+  "industry_key": "default",
+  "label": "Ngành khác (chung)",
+  "version": 1,
+  "sections": [
+    {
+      "id": "shop",
+      "title": "Thông tin cơ sở",
+      "required": true,
+      "questions": [
+        { "id": "shop_name", "label": "Tên cơ sở / cửa hàng", "type": "text", "required": true },
+        { "id": "field", "label": "Bạn kinh doanh gì?", "type": "text", "required": true, "placeholder": "VD: quán cà phê, trung tâm tiếng Anh..." },
+        { "id": "address", "label": "Địa chỉ", "type": "text", "required": true },
+        { "id": "hours", "label": "Giờ hoạt động", "type": "text", "required": true },
+        { "id": "hotline", "label": "Hotline / Zalo liên hệ", "type": "tel", "required": true },
+        { "id": "intro", "label": "Giới thiệu ngắn", "type": "textarea", "required": false }
+      ]
+    },
+    {
+      "id": "services",
+      "title": "Sản phẩm / dịch vụ & giá",
+      "required": true,
+      "questions": [
+        {
+          "id": "services", "label": "Danh sách sản phẩm / dịch vụ", "type": "repeater", "required": true,
+          "fields": [
+            { "id": "name", "label": "Tên", "type": "text" },
+            { "id": "price", "label": "Giá / khoảng giá", "type": "text" },
+            { "id": "note", "label": "Ghi chú", "type": "textarea" }
+          ]
+        },
+        { "id": "promotions", "label": "Ưu đãi / khuyến mãi", "type": "textarea", "required": false }
+      ]
+    },
+    {
+      "id": "policy",
+      "title": "Chính sách & cách mua",
+      "required": false,
+      "questions": [
+        { "id": "order", "label": "Cách đặt / mua / đăng ký", "type": "textarea" },
+        { "id": "policy", "label": "Chính sách quan trọng (đổi trả, bảo hành, hoàn tiền...)", "type": "textarea" },
+        { "id": "payment", "label": "Hình thức thanh toán", "type": "multiselect", "options": ["Tiền mặt", "Chuyển khoản", "Thẻ", "Ví điện tử", "COD"] }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Câu hỏi khách hay hỏi",
+      "required": false,
+      "questions": [
+        {
+          "id": "faq", "label": "Câu hỏi & câu trả lời", "type": "repeater",
+          "fields": [
+            { "id": "q", "label": "Khách hỏi", "type": "text" },
+            { "id": "a", "label": "Trả lời", "type": "textarea" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "title": "Giọng nói trợ lý",
+      "required": false,
+      "questions": [
+        { "id": "tone", "label": "Phong cách trả lời", "type": "select", "options": ["Thân thiện", "Chuyên nghiệp", "Trẻ trung"], "default": "Thân thiện" },
+        { "id": "persona", "label": "Tên/xưng hô của trợ lý", "type": "text" }
+      ]
+    }
+  ]
+}

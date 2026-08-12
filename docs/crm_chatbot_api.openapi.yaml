@@ -1,0 +1,140 @@
+openapi: 3.1.0
+info:
+  title: CRM ↔ Chatbot API
+  version: "1.0.0"
+  description: >
+    Hợp đồng API read-only mà CRM cung cấp cho chatbot (Sản phẩm, Kho, Đơn).
+    Spec người đọc: CRM_API_CONTRACT.md. Đơn vị tiền VND (số nguyên).
+servers:
+  - url: https://crm.cuaban.vn/api/chatbot
+    description: Base path đặt sau domain CRM của từng tenant
+security:
+  - bearerAuth: []
+paths:
+  /products:
+    get:
+      operationId: listProducts
+      summary: Danh sách / tìm sản phẩm (đồng bộ vào KB)
+      parameters:
+        - { name: q, in: query, required: false, schema: { type: string }, description: Từ khoá tên/mô tả }
+        - { name: category, in: query, required: false, schema: { type: string } }
+        - name: updated_after
+          in: query
+          required: false
+          schema: { type: string, format: date-time }
+          description: Chỉ trả sản phẩm cập nhật sau mốc này (đồng bộ tăng tiến)
+        - { name: page, in: query, required: false, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: page_size, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 200, default: 50 } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProductPage" }
+        "401": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+  /inventory:
+    get:
+      operationId: getInventory
+      summary: Tồn kho real-time theo SKU
+      parameters:
+        - { name: sku, in: query, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InventoryItem" }
+        "404": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+  /orders/lookup:
+    get:
+      operationId: lookupOrder
+      summary: Tra cứu đơn công khai (mã đơn + SĐT phải khớp)
+      parameters:
+        - { name: order_code, in: query, required: true, schema: { type: string } }
+        - { name: phone, in: query, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: Khớp — trả thông tin đơn công khai
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OrderInfo" }
+        "404":
+          description: >
+            Không tìm thấy HOẶC mã đơn + SĐT không khớp (cùng một phản hồi để chống dò).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: API key per-tenant (scope read 3 module)
+  responses:
+    Error:
+      description: Lỗi
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+  schemas:
+    Product:
+      type: object
+      required: [sku, name, updated_at]
+      properties:
+        sku: { type: string }
+        name: { type: string }
+        description: { type: [string, "null"] }
+        usage: { type: [string, "null"], description: Cách dùng / công dụng }
+        price: { type: [integer, "null"], description: VND }
+        currency: { type: string, default: VND }
+        category: { type: [string, "null"] }
+        image_url: { type: [string, "null"] }
+        updated_at: { type: string, format: date-time }
+    ProductPage:
+      type: object
+      required: [items, page, page_size, has_more]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/Product" } }
+        page: { type: integer }
+        page_size: { type: integer }
+        has_more: { type: boolean }
+    InventoryItem:
+      type: object
+      required: [sku, quantity, available]
+      properties:
+        sku: { type: string }
+        quantity: { type: integer }
+        available: { type: boolean }
+        warehouse: { type: [string, "null"] }
+        updated_at: { type: [string, "null"], format: date-time }
+    OrderInfo:
+      type: object
+      required: [order_code, status, auth_level]
+      properties:
+        order_code: { type: string }
+        status:
+          type: string
+          description: pending | confirmed | shipping | delivered | cancelled
+        status_text: { type: [string, "null"], description: Nhãn tiếng Việt }
+        eta: { type: [string, "null"] }
+        items_count: { type: [integer, "null"] }
+        total: { type: [integer, "null"], description: VND }
+        currency: { type: string, default: VND }
+        auth_level:
+          type: string
+          enum: [public, verified]
+          default: public
+          description: v1 luôn "public"; "verified" để dành giai đoạn 2 (sau OTP)
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string, example: invalid_api_key }
+            message: { type: string }

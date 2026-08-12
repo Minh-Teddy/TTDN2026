@@ -1,0 +1,69 @@
+{
+  "industry_key": "ban_le",
+  "label": "Bán lẻ / Cửa hàng (thời trang, mỹ phẩm...)",
+  "version": 1,
+  "sections": [
+    {
+      "id": "shop",
+      "title": "Thông tin cửa hàng",
+      "required": true,
+      "questions": [
+        { "id": "shop_name", "label": "Tên cửa hàng", "type": "text", "required": true },
+        { "id": "address", "label": "Địa chỉ (hoặc 'chỉ bán online')", "type": "text", "required": true },
+        { "id": "hours", "label": "Giờ mở cửa", "type": "text", "required": true, "default": "9:00–21:00 hàng ngày" },
+        { "id": "hotline", "label": "Hotline / Zalo đặt hàng", "type": "tel", "required": true },
+        { "id": "intro", "label": "Cửa hàng bán gì? Đặc điểm nổi bật?", "type": "textarea", "required": true, "placeholder": "VD: thời trang nữ công sở, hàng có sẵn..." }
+      ]
+    },
+    {
+      "id": "products",
+      "title": "Sản phẩm & giá",
+      "required": true,
+      "questions": [
+        {
+          "id": "products", "label": "Nhóm sản phẩm chính & khoảng giá", "type": "repeater", "required": true,
+          "fields": [
+            { "id": "name", "label": "Nhóm sản phẩm", "type": "text" },
+            { "id": "price", "label": "Khoảng giá", "type": "text" },
+            { "id": "note", "label": "Ghi chú (size, màu, chất liệu...)", "type": "textarea" }
+          ]
+        },
+        { "id": "promotions", "label": "Ưu đãi / khuyến mãi", "type": "textarea", "required": false }
+      ]
+    },
+    {
+      "id": "policy",
+      "title": "Mua hàng & vận chuyển",
+      "required": false,
+      "questions": [
+        { "id": "shipping", "label": "Giao hàng & phí ship", "type": "textarea", "default": "Giao toàn quốc qua đơn vị vận chuyển; phí tùy khu vực." },
+        { "id": "return", "label": "Chính sách đổi/trả", "type": "textarea" },
+        { "id": "order", "label": "Cách đặt hàng", "type": "textarea", "default": "Khách nhắn tin để lại sản phẩm, size, số điện thoại và địa chỉ." },
+        { "id": "payment", "label": "Hình thức thanh toán", "type": "multiselect", "options": ["COD (nhận hàng trả tiền)", "Chuyển khoản", "Ví điện tử", "Thẻ"] }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Câu hỏi khách hay hỏi",
+      "required": false,
+      "questions": [
+        {
+          "id": "faq", "label": "Câu hỏi & câu trả lời", "type": "repeater",
+          "fields": [
+            { "id": "q", "label": "Khách hỏi", "type": "text" },
+            { "id": "a", "label": "Trả lời", "type": "textarea" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "title": "Giọng nói trợ lý",
+      "required": false,
+      "questions": [
+        { "id": "tone", "label": "Phong cách trả lời", "type": "select", "options": ["Thân thiện", "Trẻ trung", "Chuyên nghiệp"], "default": "Thân thiện" },
+        { "id": "persona", "label": "Tên/xưng hô của trợ lý", "type": "text" }
+      ]
+    }
+  ]
+}

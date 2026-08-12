@@ -1,0 +1,68 @@
+{
+  "industry_key": "nha_khoa",
+  "label": "Nha khoa / Phòng khám răng",
+  "version": 1,
+  "sections": [
+    {
+      "id": "shop",
+      "title": "Thông tin phòng khám",
+      "required": true,
+      "questions": [
+        { "id": "shop_name", "label": "Tên phòng khám", "type": "text", "required": true, "placeholder": "VD: Nha khoa Smile" },
+        { "id": "address", "label": "Địa chỉ", "type": "text", "required": true },
+        { "id": "hours", "label": "Giờ làm việc", "type": "text", "required": true, "default": "8:00–17:30 (T2–T7)" },
+        { "id": "hotline", "label": "Hotline đặt hẹn", "type": "tel", "required": true },
+        { "id": "doctors", "label": "Đội ngũ bác sĩ", "type": "textarea", "required": false, "placeholder": "Số lượng, chuyên môn, kinh nghiệm..." }
+      ]
+    },
+    {
+      "id": "services",
+      "title": "Dịch vụ & bảng giá",
+      "required": true,
+      "questions": [
+        {
+          "id": "services", "label": "Danh sách dịch vụ", "type": "repeater", "required": true,
+          "fields": [
+            { "id": "name", "label": "Tên dịch vụ", "type": "text" },
+            { "id": "price", "label": "Giá / khoảng giá", "type": "text" },
+            { "id": "note", "label": "Ghi chú", "type": "textarea" }
+          ]
+        },
+        { "id": "insurance", "label": "Có hỗ trợ bảo hiểm / trả góp không?", "type": "textarea", "required": false }
+      ]
+    },
+    {
+      "id": "policy",
+      "title": "Chính sách",
+      "required": false,
+      "questions": [
+        { "id": "booking", "label": "Cách đặt lịch khám", "type": "textarea", "default": "Khách gọi hotline hoặc nhắn Fanpage để đặt lịch trước." },
+        { "id": "warranty", "label": "Chế độ bảo hành (niềng, trồng răng, sứ...)", "type": "textarea" },
+        { "id": "payment", "label": "Hình thức thanh toán", "type": "multiselect", "options": ["Tiền mặt", "Chuyển khoản", "Thẻ", "Trả góp"] }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Câu hỏi khách hay hỏi",
+      "required": false,
+      "questions": [
+        {
+          "id": "faq", "label": "Câu hỏi & câu trả lời", "type": "repeater",
+          "fields": [
+            { "id": "q", "label": "Khách hỏi", "type": "text" },
+            { "id": "a", "label": "Trả lời", "type": "textarea" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "title": "Giọng nói trợ lý",
+      "required": false,
+      "questions": [
+        { "id": "tone", "label": "Phong cách trả lời", "type": "select", "options": ["Thân thiện", "Chuyên nghiệp", "Nhẹ nhàng"], "default": "Chuyên nghiệp" },
+        { "id": "persona", "label": "Tên/xưng hô của trợ lý", "type": "text" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "industry_key": "spa",
+  "label": "Spa / Thẩm mỹ viện",
+  "version": 1,
+  "sections": [
+    {
+      "id": "shop",
+      "title": "Thông tin cơ sở",
+      "required": true,
+      "questions": [
+        { "id": "shop_name", "label": "Tên spa/cơ sở", "type": "text", "required": true, "placeholder": "VD: Lotus Spa" },
+        { "id": "address", "label": "Địa chỉ", "type": "text", "required": true, "placeholder": "Số nhà, đường, quận, thành phố" },
+        { "id": "hours", "label": "Giờ mở cửa", "type": "text", "required": true, "default": "9:00–20:00 hàng ngày" },
+        { "id": "hotline", "label": "Hotline đặt lịch", "type": "tel", "required": true, "placeholder": "VD: 0901 234 567" },
+        { "id": "intro", "label": "Giới thiệu ngắn về cơ sở", "type": "textarea", "required": false, "placeholder": "Điểm mạnh, kinh nghiệm, đội ngũ..." }
+      ]
+    },
+    {
+      "id": "services",
+      "title": "Dịch vụ & bảng giá",
+      "required": true,
+      "questions": [
+        {
+          "id": "services", "label": "Danh sách dịch vụ", "type": "repeater", "required": true,
+          "fields": [
+            { "id": "name", "label": "Tên dịch vụ", "type": "text" },
+            { "id": "price", "label": "Giá", "type": "text" },
+            { "id": "duration", "label": "Thời lượng", "type": "text" },
+            { "id": "note", "label": "Ghi chú", "type": "textarea" }
+          ]
+        },
+        { "id": "promotions", "label": "Ưu đãi / khuyến mãi đang chạy", "type": "textarea", "required": false, "placeholder": "VD: Giảm 20% cho khách lần đầu, combo 5 buổi..." }
+      ]
+    },
+    {
+      "id": "policy",
+      "title": "Chính sách",
+      "required": false,
+      "questions": [
+        { "id": "booking", "label": "Cách đặt lịch", "type": "textarea", "default": "Khách gọi hotline hoặc nhắn tin Fanpage để đặt lịch trước." },
+        { "id": "cancel", "label": "Chính sách hủy/đổi lịch", "type": "textarea", "placeholder": "VD: Báo trước 2 tiếng nếu đổi/hủy lịch." },
+        { "id": "warranty", "label": "Cam kết / bảo hành dịch vụ", "type": "textarea" },
+        { "id": "payment", "label": "Hình thức thanh toán", "type": "multiselect", "options": ["Tiền mặt", "Chuyển khoản", "Thẻ", "Ví điện tử"] }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Câu hỏi khách hay hỏi",
+      "required": false,
+      "questions": [
+        {
+          "id": "faq", "label": "Câu hỏi & câu trả lời", "type": "repeater",
+          "fields": [
+            { "id": "q", "label": "Khách hỏi", "type": "text" },
+            { "id": "a", "label": "Trả lời", "type": "textarea" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "title": "Giọng nói trợ lý",
+      "required": false,
+      "questions": [
+        { "id": "tone", "label": "Phong cách trả lời", "type": "select", "options": ["Thân thiện", "Chuyên nghiệp", "Nhẹ nhàng", "Trẻ trung"], "default": "Thân thiện" },
+        { "id": "persona", "label": "Tên/xưng hô của trợ lý", "type": "text", "placeholder": "VD: em Lotus, shop xưng 'em' gọi khách 'mình'" }
+      ]
+    }
+  ]
+}

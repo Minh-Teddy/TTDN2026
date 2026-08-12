@@ -1,0 +1,70 @@
+{
+  "industry_key": "gym",
+  "label": "Gym / Phòng tập / Yoga",
+  "version": 1,
+  "sections": [
+    {
+      "id": "shop",
+      "title": "Thông tin phòng tập",
+      "required": true,
+      "questions": [
+        { "id": "shop_name", "label": "Tên phòng tập", "type": "text", "required": true },
+        { "id": "address", "label": "Địa chỉ", "type": "text", "required": true },
+        { "id": "hours", "label": "Giờ mở cửa", "type": "text", "required": true, "default": "5:00–22:00 hàng ngày" },
+        { "id": "hotline", "label": "Hotline tư vấn", "type": "tel", "required": true },
+        { "id": "facilities", "label": "Cơ sở vật chất / bộ môn", "type": "textarea", "required": false, "placeholder": "VD: gym, yoga, group-x, phòng tắm, gửi xe..." }
+      ]
+    },
+    {
+      "id": "services",
+      "title": "Gói tập & bảng giá",
+      "required": true,
+      "questions": [
+        {
+          "id": "services", "label": "Danh sách gói tập", "type": "repeater", "required": true,
+          "fields": [
+            { "id": "name", "label": "Tên gói", "type": "text" },
+            { "id": "price", "label": "Giá", "type": "text" },
+            { "id": "duration", "label": "Thời hạn", "type": "text" },
+            { "id": "note", "label": "Ghi chú", "type": "textarea" }
+          ]
+        },
+        { "id": "pt", "label": "Có Personal Trainer (PT) không? Giá thế nào?", "type": "textarea", "required": false },
+        { "id": "promotions", "label": "Ưu đãi đang chạy", "type": "textarea", "required": false }
+      ]
+    },
+    {
+      "id": "policy",
+      "title": "Chính sách",
+      "required": false,
+      "questions": [
+        { "id": "trial", "label": "Có buổi tập thử miễn phí không?", "type": "textarea", "default": "Có 1 buổi tập thử miễn phí, vui lòng liên hệ hotline để đặt lịch." },
+        { "id": "freeze", "label": "Chính sách bảo lưu / chuyển nhượng thẻ", "type": "textarea" },
+        { "id": "payment", "label": "Hình thức thanh toán", "type": "multiselect", "options": ["Tiền mặt", "Chuyển khoản", "Thẻ", "Trả góp"] }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Câu hỏi khách hay hỏi",
+      "required": false,
+      "questions": [
+        {
+          "id": "faq", "label": "Câu hỏi & câu trả lời", "type": "repeater",
+          "fields": [
+            { "id": "q", "label": "Khách hỏi", "type": "text" },
+            { "id": "a", "label": "Trả lời", "type": "textarea" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "title": "Giọng nói trợ lý",
+      "required": false,
+      "questions": [
+        { "id": "tone", "label": "Phong cách trả lời", "type": "select", "options": ["Thân thiện", "Trẻ trung", "Chuyên nghiệp"], "default": "Trẻ trung" },
+        { "id": "persona", "label": "Tên/xưng hô của trợ lý", "type": "text" }
+      ]
+    }
+  ]
+}

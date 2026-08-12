@@ -1,0 +1,77 @@
+name: minh-tele-chatbot
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    env_file: .env.docker
+    ports:
+      - "5435:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  migrate:
+    build: .
+    env_file: .env.docker
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  embedding-init:
+    build: .
+    user: root
+    command: ["sh", "-c", "mkdir -p /models && chown -R botuser:botuser /models"]
+    volumes:
+      - embedding_cache:/models
+    restart: "no"
+
+  admin:
+    build: .
+    restart: unless-stopped
+    env_file: .env.docker
+    command: ["uvicorn", "app.admin.main:app", "--host", "0.0.0.0", "--port", "8002", "--workers", "1"]
+    ports:
+      - "8102:8002"
+    volumes:
+      - embedding_cache:/models
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      embedding-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  webhook:
+    build: .
+    restart: unless-stopped
+    env_file: .env.docker
+    command: ["uvicorn", "app.webhook.main:app", "--host", "0.0.0.0", "--port", "8001", "--workers", "1"]
+    ports:
+      - "8101:8001"
+    volumes:
+      - embedding_cache:/models
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      embedding-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
+  embedding_cache:

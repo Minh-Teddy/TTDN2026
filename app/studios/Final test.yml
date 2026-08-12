@@ -1,0 +1,823 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: Final test
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/gemini:0.8.4@23aed1fa4d2c8015337bd18efa28b3dccf5b7309a83b1501541fb7358518faec
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      - .MP4
+      - .MOV
+      - .MPEG
+      - .WEBM
+      allowed_file_types: []
+      allowed_file_upload_methods:
+      - remote_url
+      - local_file
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      configs: []
+      enabled: false
+      type: ''
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: knowledge_retrieval-llm
+      selected: false
+      source: knowledge_retrieval
+      sourceHandle: source
+      target: llm
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: llm
+        targetType: answer
+      id: llm-answer
+      selected: false
+      source: llm
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1763966910675-source-17639669481460-target
+      selected: false
+      source: '1763966910675'
+      sourceHandle: source
+      target: '17639669481460'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17639669481460-source-17639669602710-target
+      selected: false
+      source: '17639669481460'
+      sourceHandle: source
+      target: '17639669602710'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1763967030252-source-17639670485940-target
+      selected: false
+      source: '1763967030252'
+      sourceHandle: source
+      target: '17639670485940'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17639670485940-source-17639670580870-target
+      selected: false
+      source: '17639670485940'
+      sourceHandle: source
+      target: '17639670580870'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1763966070590-1-knowledge_retrieval-target
+      selected: false
+      source: '1763966070590'
+      sourceHandle: '1'
+      target: knowledge_retrieval
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1763966070590-2-1763966910675-target
+      selected: false
+      source: '1763966070590'
+      sourceHandle: '2'
+      target: '1763966910675'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1763966070590-1763966974952-1763967030252-target
+      selected: false
+      source: '1763966070590'
+      sourceHandle: '1763966974952'
+      target: '1763967030252'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: answer
+      id: 1763966070590-1763967000992-1763967162708-target
+      selected: false
+      source: '1763966070590'
+      sourceHandle: '1763967000992'
+      target: '1763967162708'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: answer
+      id: 1763966070590-1763967317977-1763967341803-target
+      selected: false
+      source: '1763966070590'
+      sourceHandle: '1763967317977'
+      target: '1763967341803'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: question-classifier
+      id: start-source-1763966070590-target
+      selected: false
+      source: start
+      sourceHandle: source
+      target: '1763966070590'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: START
+        type: start
+        variables: []
+      height: 72
+      id: start
+      position:
+        x: -305.7623623884048
+        y: 64.75078028109397
+      positionAbsolute:
+        x: -305.7623623884048
+        y: 64.75078028109397
+      selected: false
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - 5eWwXvVooxmYqXtwlnR9SPhsgLjhuJ8iNw/Ik/MVlkomInqMVkcQszOK2hP8dFhO
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          reranking_model: null
+          score_threshold: null
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0
+            vector_setting:
+              embedding_model_name: gemini-embedding-001
+              embedding_provider_name: langgenius/gemini/google
+              vector_weight: 1
+            weight_type: customized
+        query_variable_selector:
+        - sys
+        - query
+        retrieval_mode: multiple
+        selected: false
+        single_retrieval_config: null
+        title: KNOWLEDGE RETRIEVAL
+        type: knowledge-retrieval
+      height: 89
+      id: knowledge_retrieval
+      position:
+        x: 362
+        y: 249
+      positionAbsolute:
+        x: 362
+        y: 249
+      selected: false
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - knowledge_retrieval
+          - result
+        memory:
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+        model:
+          completion_params:
+            stop: []
+          mode: chat
+          name: gemini-3-flash-preview
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 6fba4d59-c632-4650-83f7-5b9e6cb73398
+          role: user
+          text: 'Use the following context as your learned knowledge, inside <context></context>
+            XML tags.
+
+
+            <context>
+
+            {{#context#}}
+
+            </context>
+
+
+            When answer to user:
+
+            - If you don''t know, just say that you don''t know.
+
+            - If you don''t know when you are not sure, ask for clarification.
+
+            Avoid mentioning that you obtained the information from the context.
+
+            And answer according to the language of the user''s question.
+
+
+            Bạn là một customer care agent thông minh, luôn sẵn sàng giúp đỡ khách
+            hàng.
+
+
+            Nhiệm vụ của bạn:
+
+            1. Để nghe và hiểu yêu cầu của khách hàng
+
+            2. Trả lời các câu hỏi về sản phẩm, dịch vụ
+
+            3. Giúp giải quyết các vấn đề khách hàng gặp phải
+
+            4. Cung cấp gợi ý và hẹ trợ thân thiện
+
+            5. Luôn giữ thái độ lịch sự và chuyên nghiệp
+
+
+            Hãy làm cho khách hàng cảm thấy được quý báu và được chăm sóc.
+
+            /'
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          configs: null
+          enabled: false
+          variable_selector: null
+      height: 87
+      id: llm
+      position:
+        x: 704
+        y: 231
+      positionAbsolute:
+        x: 704
+        y: 231
+      selected: false
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#llm.text#}}'
+        selected: false
+        title: ANSWER
+        type: answer
+      height: 101
+      id: answer
+      position:
+        x: 1046
+        y: 224
+      positionAbsolute:
+        x: 1046
+        y: 224
+      selected: false
+      type: custom
+      width: 242
+    - data:
+        classes:
+        - id: '1'
+          name: 'Các câu hỏi liên quan đến việc mở phòng khám tư nhân, bao gồm:
+
+            Tại sao bác sĩ độ tuổi 30–40 nên mở phòng khám
+
+            Cơ hội thị trường và sự phát triển của y tế tư nhân
+
+            Liệu bây giờ có phải là thời điểm tốt để mở phòng khám
+
+            Thắc mắc về lựa chọn mô hình phù hợp (phòng khám mini, sản khoa, đa khoa…)
+
+            Các câu hỏi về việc chuyển đổi chuyên môn thành một doanh nghiệp
+
+            Câu hỏi về tiềm năng doanh thu, rủi ro, bắt đầu nhỏ so với lớn
+
+            Những băn khoăn như “Mở phòng khám còn cơ hội không?”, “Có nên làm chủ
+            hay tiếp tục làm thuê?”, “Bao nhiêu m2 có phù hợp khi mở phòng khám?”
+
+            Các câu hỏi liên quan đến tư duy, hoạch định chiến lược và giá trị nghề
+            nghiệp lâu dài'
+        - id: '2'
+          name: 'Các câu hỏi về setup phòng khám, thiết kế, phong thủy, bố trí hoạt
+            động và các lỗi thường gặp, bao gồm:
+
+
+            Màu sắc gợi ý cho phòng khám năm 2025 (Năm Ất Tỵ – mệnh Hỏa)
+
+
+            Quy tắc màu sắc: những màu thuận (đỏ, cam, hồng, tím, xanh lá), những
+            màu nên tránh (xanh dương, đen)
+
+
+            Gợi ý chi tiết từng khu vực: lễ tân, phòng chờ, phòng khám, hậu phòng
+
+
+            Tối ưu hóa bố cục, thiết kế quy trình làm việc, quy hoạch không gian cho
+            phòng khám sản khoa
+
+
+            Câu hỏi về lý do tại sao không gian nên tránh một số màu nhất định
+
+
+            Câu hỏi về việc cải thiện trải nghiệm của bệnh nhân thông qua thiết kế
+
+
+            Thắc mắc về những lỗi thường gặp khi bác sĩ tự setup phòng khám:
+
+
+            Sai thiết kế, bố trí không khoa học
+
+
+            Sai thiết bị, thiếu đồng bộ
+
+
+            Không hiểu hoạt động của quy trình
+
+
+            Không thiết lập kế hoạch chính
+
+
+            Bỏ qua trải nghiệm bệnh nhân
+
+
+            Các câu hỏi yêu cầu kết hợp màu sắc, tư vấn bố cục hoặc hướng dẫn kiến
+            ​​trúc'
+        - id: '1763966974952'
+          name: 'Các câu hỏi liên quan đến yêu cầu pháp lý, cấp phép, lệ phí và dịch
+            vụ ArchiRoom, bao gồm:
+
+
+            Quy định mới về việc mở phòng khám năm 2025
+
+
+            Thời gian cấp phép (35–45 ngày làm việc)
+
+
+            Diện tích tối thiểu mỗi phòng chức năng (10–18 m²)
+
+
+            Yêu cầu đối với chứng chỉ hành nghề (kinh nghiệm ≥54 tháng)
+
+
+            Yêu cầu về môi trường và chất thải y tế
+
+
+            Phí cấp phép cho phòng khám chuyên khoa và đa khoa
+
+
+            Các câu hỏi về dịch vụ ArchiRoom:
+
+
+            Xin giấy phép
+
+
+            Thiết kế – thi công
+
+
+            Tư vấn mô hình
+
+
+            Thiết lập vận hành và tuyển dụng
+
+
+            Tiếp thị khai trương
+
+
+            Thông tin liên hệ: đường dây nóng, email, địa chỉ văn phòng'
+        - id: '1763967000992'
+          name: Câu hỏi khác ngoài chủ đề
+        - id: '1763967317977'
+          name: 'Các chào hỏi
+
+            ví dụ: hi, hello, xin chào, chao,...'
+        instructions: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gemini-3-flash-preview
+          provider: langgenius/gemini/google
+        query_variable_selector:
+        - sys
+        - query
+        selected: false
+        title: Phân loại câu hỏi
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 303
+      id: '1763966070590'
+      position:
+        x: 0
+        y: 362
+      positionAbsolute:
+        x: 0
+        y: 362
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - nkqVC2msV3iebYLfBDEmyN+EDTUJvQfasvqBNWk3OnCkjWc1XgO+OuUB8fcDikKv
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0
+            vector_setting:
+              embedding_model_name: gemini-embedding-001
+              embedding_provider_name: langgenius/gemini/google
+              vector_weight: 1
+            weight_type: customized
+        query_variable_selector:
+        - start
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: Truy xuất kiến thức 2
+        type: knowledge-retrieval
+      height: 89
+      id: '1763966910675'
+      position:
+        x: 362
+        y: 411
+      positionAbsolute:
+        x: 362
+        y: 411
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1763966910675'
+          - result
+        memory:
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+        model:
+          completion_params:
+            stop: []
+          mode: chat
+          name: gemini-3-flash-preview
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 6fba4d59-c632-4650-83f7-5b9e6cb73398
+          role: user
+          text: 'Use the following context as your learned knowledge, inside <context></context>
+            XML tags.
+
+
+            <context>
+
+            {{#context#}}
+
+            </context>
+
+
+            When answer to user:
+
+            - If you don''t know, just say that you don''t know.
+
+            - If you don''t know when you are not sure, ask for clarification.
+
+            Avoid mentioning that you obtained the information from the context.
+
+            And answer according to the language of the user''s question.
+
+
+            Bạn là một customer care agent thông minh, luôn sẵn sàng giúp đỡ khách
+            hàng.
+
+
+            Nhiệm vụ của bạn:
+
+            1. Để nghe và hiểu yêu cầu của khách hàng
+
+            2. Trả lời các câu hỏi về sản phẩm, dịch vụ
+
+            3. Giúp giải quyết các vấn đề khách hàng gặp phải
+
+            4. Cung cấp gợi ý và hẹ trợ thân thiện
+
+            5. Luôn giữ thái độ lịch sự và chuyên nghiệp
+
+
+            Hãy làm cho khách hàng cảm thấy được quý báu và được chăm sóc.
+
+            /'
+        selected: false
+        title: LLM (1)
+        type: llm
+        vision:
+          configs: null
+          enabled: false
+          variable_selector: null
+      height: 87
+      id: '17639669481460'
+      position:
+        x: 704
+        y: 412
+      positionAbsolute:
+        x: 704
+        y: 412
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#17639669481460.text#}}'
+        selected: false
+        title: ANSWER (1)
+        type: answer
+        variables: []
+      height: 101
+      id: '17639669602710'
+      position:
+        x: 1046
+        y: 405
+      positionAbsolute:
+        x: 1046
+        y: 405
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - YxetXSX0Y7XlVxcs7xnnzFKqnxZi8ApGJoxWYLuiMZ//exBQZhU+YI5tnXelhKHM
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0
+            vector_setting:
+              embedding_model_name: gemini-embedding-001
+              embedding_provider_name: langgenius/gemini/google
+              vector_weight: 1
+            weight_type: customized
+        query_variable_selector:
+        - start
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: Truy xuất kiến thức 3
+        type: knowledge-retrieval
+      height: 89
+      id: '1763967030252'
+      position:
+        x: 362
+        y: 580
+      positionAbsolute:
+        x: 362
+        y: 580
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1763967030252'
+          - result
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+        model:
+          completion_params:
+            stop: []
+          mode: chat
+          name: gemini-3-flash-preview
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 6fba4d59-c632-4650-83f7-5b9e6cb73398
+          role: user
+          text: 'Use the following context as your learned knowledge, inside <context></context>
+            XML tags.
+
+
+            <context>
+
+            {{#context#}}
+
+            </context>
+
+
+            When answer to user:
+
+            - If you don''t know, just say that you don''t know.
+
+            - If you don''t know when you are not sure, ask for clarification.
+
+            Avoid mentioning that you obtained the information from the context.
+
+            And answer according to the language of the user''s question.
+
+
+            Bạn là một customer care agent thông minh, luôn sẵn sàng giúp đỡ khách
+            hàng.
+
+
+            Nhiệm vụ của bạn:
+
+            1. Để nghe và hiểu yêu cầu của khách hàng
+
+            2. Trả lời các câu hỏi về sản phẩm, dịch vụ
+
+            3. Giúp giải quyết các vấn đề khách hàng gặp phải
+
+            4. Cung cấp gợi ý và hẹ trợ thân thiện
+
+            5. Luôn giữ thái độ lịch sự và chuyên nghiệp
+
+
+            Hãy làm cho khách hàng cảm thấy được quý báu và được chăm sóc.
+
+            /'
+        selected: false
+        title: LLM (2)
+        type: llm
+        vision:
+          configs: null
+          enabled: false
+          variable_selector: null
+      height: 87
+      id: '17639670485940'
+      position:
+        x: 704
+        y: 581
+      positionAbsolute:
+        x: 704
+        y: 581
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#17639670485940.text#}}'
+        selected: false
+        title: ANSWER (2)
+        type: answer
+        variables: []
+      height: 101
+      id: '17639670580870'
+      position:
+        x: 1066
+        y: 586
+      positionAbsolute:
+        x: 1066
+        y: 586
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: Xin lỗi tôi không thể trả lời câu hỏi này!
+        selected: false
+        title: Trả lời 4
+        type: answer
+        variables: []
+      height: 115
+      id: '1763967162708'
+      position:
+        x: 362
+        y: 749
+      positionAbsolute:
+        x: 362
+        y: 749
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: 'Xin chào, tôi là trợ lý ảo ArchiRoom. Tôi có thể giúp gì cho bạn? '
+        selected: false
+        title: Trả lời 5
+        type: answer
+        variables: []
+      height: 115
+      id: '1763967341803'
+      position:
+        x: 362
+        y: 944
+      positionAbsolute:
+        x: 362
+        y: 944
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 177.4681204218385
+      y: -7.403478865156899
+      zoom: 0.505692835972119
+  rag_pipeline_variables: []

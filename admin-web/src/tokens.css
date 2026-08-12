@@ -1,0 +1,132 @@
+/* ============================================================================
+   DESIGN TOKENS — biến CSS (phản chiếu src/tokens.ts)
+   ----------------------------------------------------------------------------
+   Dùng các biến này thay cho hex/px lẻ ở MỌI CSS & inline mới.
+   Màu giữ ĐỒNG BỘ TAY với tokens.ts. Token tĩnh (space/radius/text/shadow)
+   không phụ thuộc light/dark. Token màu có biến thể ở html[data-theme="dark"].
+   ============================================================================ */
+
+:root {
+  /* ---- Font ---- */
+  --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* ---- Spacing (lưới 4px) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ---- Radius ---- */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* ---- Type scale (size / line-height) ---- */
+  --text-xs: 12px;
+  --text-xs-line: 16px;
+  --text-sm: 13px;
+  --text-sm-line: 20px;
+  --text-base: 15px;
+  --text-base-line: 24px;
+  --text-md: 16px;
+  --text-md-line: 24px;
+  --text-lg: 20px;
+  --text-lg-line: 28px;
+  --text-xl: 24px;
+  --text-xl-line: 32px;
+  --text-2xl: 30px;
+  --text-2xl-line: 38px;
+
+  /* ---- Elevation ---- */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.1);
+
+  /* ---- Ramp: Neutral (Slate) ---- */
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+
+  /* ---- Ramp: Primary (Blue) ---- */
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-300: #93c5fd;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+
+  /* ---- Semantic (light) ---- */
+  --color-primary: var(--blue-600);
+  --color-primary-hover: var(--blue-700);
+  --color-primary-soft: var(--blue-50);
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-error: #dc2626;
+  --color-info: var(--blue-600);
+
+  /* ---- Surfaces & text (light) ---- */
+  --color-canvas: #f3f6fb;
+  --color-surface: #ffffff;
+  --color-surface-soft: var(--slate-50);
+  --color-surface-muted: var(--slate-100);
+  --color-border: #e6ebf2;
+  --color-border-soft: #edf1f6;
+  --color-text: #172033;
+  --color-text-secondary: var(--slate-500);
+  --color-text-tertiary: var(--slate-400);
+
+  /* ---- Admin accent (kích hoạt ở P1) ---- */
+  --color-admin: #4f46e5;
+  --color-admin-hover: #4338ca;
+  --color-admin-soft: #eef2ff;
+}
+
+html[data-theme="dark"] {
+  /* ---- Semantic (dark) ---- */
+  --color-primary-soft: rgba(37, 99, 235, 0.16);
+
+  /* ---- Surfaces & text (dark) ---- */
+  --color-canvas: #0b1018;
+  --color-surface: #121923;
+  --color-surface-soft: #18212e;
+  --color-surface-muted: #1c2634;
+  --color-border: #2a3544;
+  --color-border-soft: #232d3a;
+  --color-text: rgba(255, 255, 255, 0.9);
+  --color-text-secondary: rgba(255, 255, 255, 0.56);
+  --color-text-tertiary: rgba(255, 255, 255, 0.4);
+
+  /* ---- Elevation (dark) ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.18);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.22);
+
+  /* ---- Admin accent (dark) ---- */
+  --color-admin-soft: rgba(79, 70, 229, 0.18);
+}
+
+/* Khu vực quản trị: primary chuyển sang Indigo để mọi var(--color-primary)
+   (cả CSS lẫn strokeColor inline) đồng bộ tông admin. */
+html[data-role="admin"] {
+  --color-primary: var(--color-admin);
+  --color-primary-hover: var(--color-admin-hover);
+  --color-primary-soft: var(--color-admin-soft);
+}
+html[data-theme="dark"][data-role="admin"] {
+  --color-primary-soft: rgba(79, 70, 229, 0.18);
+}
