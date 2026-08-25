@@ -22,10 +22,12 @@ from app.core.models import Bot, KnowledgeChunk, KnowledgeDocument
 class NativeChatResult:
     answer: str
     conversation_id: str
+    message_id: str | None = None
     prompt_tokens: int = 0
     completion_tokens: int = 0
     total_tokens: int = 0
     total_price: float = 0.0
+    usage_received: bool = False
 
     @property
     def dify_total_price(self) -> float:

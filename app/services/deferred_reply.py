@@ -37,18 +37,7 @@ _CLAIM_BATCH = 20
 async def _dispatch_process(job: dict) -> None:
     """Gọi đúng _process_message theo nền tảng của job (lazy import tránh vòng)."""
     platform = job["platform"]
-    if platform == "facebook":
-        from app.webhook.facebook import _process_message
-        await _process_message(
-            job["page_id"], job["sender_psid"], job["trigger_text"], from_poller=True
-        )
-    elif platform == "zalo_oa":
-        from app.webhook.zalo import _process_message
-        await _process_message(
-            oa_id=job["page_id"], user_id=job["sender_psid"],
-            text=job["trigger_text"], from_poller=True,
-        )
-    elif platform == "lazada":
+    if platform == "lazada":
         from app.webhook.lazada import _process_message
         await _process_message(
             seller_id=job["page_id"],

@@ -16,15 +16,12 @@ from app.admin.routes.admin_intake_schemas import router as admin_intake_router
 from app.admin.routes.auth import router as auth_router
 from app.admin.routes.bots import router as bots_router
 from app.admin.routes.customers import router as customers_router
-from app.admin.routes.facebook import router as facebook_router
 from app.admin.routes.intake import router as intake_router
 from app.admin.routes.knowledge import router as knowledge_router
 from app.admin.routes.lazada import router as lazada_router
 from app.admin.routes.monitoring import router as monitoring_router
 from app.admin.routes.notifications import router as notifications_router
 from app.admin.routes.telegram import router as telegram_router
-from app.admin.routes.zalo import router as zalo_router
-from app.admin.routes.zalo_user import router as zalo_user_router
 from app.core.config import settings
 from app.core.database import init_db
 
@@ -42,7 +39,7 @@ async def lifespan(_: FastAPI):
     await asyncio.gather(notification_task, return_exceptions=True)
 
 
-app = FastAPI(title="Dify Chatbot Admin", lifespan=lifespan)
+app = FastAPI(title="Native AI Chatbot Admin", lifespan=lifespan)
 origins = [value.strip() for value in settings.admin_cors_origins.split(",") if value.strip()]
 app.add_middleware(
     CORSMiddleware,
@@ -54,7 +51,7 @@ app.add_middleware(
 
 for router in (
     auth_router, bots_router, knowledge_router, intake_router, telegram_router,
-    facebook_router, zalo_router, zalo_user_router, lazada_router,
+    lazada_router,
     monitoring_router, notifications_router, customers_router,
     admin_intake_router,
 ):

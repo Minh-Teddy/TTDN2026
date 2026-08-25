@@ -7,7 +7,6 @@ import Dashboard from "./pages/Dashboard";
 import BotWizard from "./pages/BotWizard";
 import BotDetail from "./pages/BotDetail";
 import KnowledgeManager from "./pages/KnowledgeManager";
-import FbConnect from "./pages/FbConnect";
 import AdminOverview from "./pages/admin/Overview";
 import Customers from "./pages/admin/Customers";
 import IntakeSchemas from "./pages/admin/IntakeSchemas";
@@ -24,7 +23,6 @@ export default function App() {
       <Route path="bots/new" element={<BotWizard />} />
       <Route path="bots/:id" element={<BotDetail />} />
       <Route path="bots/:botId/knowledge" element={<KnowledgeManager />} />
-      <Route path="fb-connect" element={<FbConnect />} />
       <Route element={<AdminOnly />}>
         <Route path="admin/overview" element={<AdminOverview />} />
         <Route path="admin/customers" element={<Customers />} />

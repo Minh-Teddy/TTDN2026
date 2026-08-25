@@ -356,10 +356,10 @@ export default function BotDetail() {
               : undefined,
         },
       ]);
-    } catch (caught) {
+    } catch {
       setTestMsgs((prev) => [
         ...prev,
-        { role: "bot", text: (caught as Error).message },
+        { role: "bot", text: "Lỗi" },
       ]);
     } finally {
       setChatSending(false);
@@ -586,15 +586,95 @@ export default function BotDetail() {
       </div>
 
       <Tabs
-        defaultActiveKey="overview"
+        defaultActiveKey="test"
         size="large"
         className="t3-bot-detail-tabs"
         items={[
           {
+            key: "test",
+            label: (
+              <span>
+                <SendOutlined /> Chat thử
+              </span>
+            ),
+            children: (
+              <Card className="t3-detail-card t3-test-chat-card">
+                <div className="t3-detail-card-heading">
+                  <div>
+                    <Typography.Title level={4}>Chat thử</Typography.Title>
+                    <Typography.Text type="secondary">
+                      Thử trò chuyện để xem bot trả lời thế nào.
+                    </Typography.Text>
+                  </div>
+                  {testMsgs.length > 0 && (
+                    <Button
+                      size="small"
+                      icon={<ReloadOutlined />}
+                      onClick={resetTestChat}
+                    >
+                      Hội thoại mới
+                    </Button>
+                  )}
+                </div>
+
+                {bot.provision_status !== "ready" && (
+                  <Alert
+                    type="info"
+                    showIcon
+                    className="t3-detail-alert"
+                    message="Bot đang hoàn tất thiết lập"
+                    description="Câu trả lời hiện tại có thể chưa sử dụng tài liệu vừa cập nhật."
+                  />
+                )}
+
+                <div className="chat-box" ref={chatBoxRef}>
+                  {testMsgs.length ? (
+                    testMsgs.map((m, i) => (
+                      <div key={i} className={"chat-msg " + m.role}>
+                        <div className="bubble">
+                          {m.text}
+                          {m.imageUrls && m.imageUrls.length > 0 && (
+                            <div className="t3-chat-images">
+                              {m.imageUrls.slice(0, 3).map((url, j) => (
+                                <img key={j} src={url} alt="Ảnh sản phẩm" />
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <EmptyState description="Chưa có tin nhắn. Hãy bắt đầu bằng một câu hỏi." />
+                  )}
+                </div>
+
+                <Space.Compact block className="t3-chat-composer">
+                  <Input
+                    value={chatInput}
+                    onChange={(e) => setChatInput(e.target.value)}
+                    onPressEnter={sendTest}
+                    placeholder="Nhập tin nhắn cho bot…"
+                    disabled={chatSending}
+                    aria-label="Tin nhắn chat thử"
+                  />
+                  <Button
+                    type="primary"
+                    icon={<SendOutlined />}
+                    loading={chatSending}
+                    disabled={!chatInput.trim()}
+                    onClick={sendTest}
+                  >
+                    {!isMobile && "Gửi"}
+                  </Button>
+                </Space.Compact>
+              </Card>
+            ),
+          },
+          {
             key: "overview",
             label: (
               <span>
-                <ProfileOutlined /> Tổng quan
+                <ProfileOutlined /> Cơ bản
               </span>
             ),
             children: (
@@ -640,7 +720,7 @@ export default function BotDetail() {
             key: "knowledge",
             label: (
               <span>
-                <BookOutlined /> Kho tri thức
+                <BookOutlined /> Tài liệu
               </span>
             ),
             children: (
@@ -725,100 +805,6 @@ export default function BotDetail() {
                   </div>
                 </Card>
               </div>
-            ),
-          },
-          {
-            key: "test",
-            label: (
-              <span>
-                <SendOutlined /> Chat thử
-              </span>
-            ),
-            children: (
-              <Card className="t3-detail-card">
-                <div className="t3-detail-card-heading">
-                  <div>
-                    <Typography.Title level={4}>Chat thử với bot</Typography.Title>
-                    <Typography.Text type="secondary">
-                      Trò chuyện thử để kiểm tra cách bot trả lời trước khi đưa vào vận hành.
-                    </Typography.Text>
-                  </div>
-                  {testMsgs.length > 0 && (
-                    <Button
-                      size="small"
-                      icon={<ReloadOutlined />}
-                      onClick={resetTestChat}
-                    >
-                      Hội thoại mới
-                    </Button>
-                  )}
-                </div>
-
-                {bot.provision_status !== "ready" && (
-                  <Alert
-                    type="info"
-                    showIcon
-                    style={{ marginBottom: 12 }}
-                    message="Bot đang hoàn tất thiết lập"
-                    description="Câu trả lời hiện tại có thể chưa sử dụng tài liệu vừa cập nhật."
-                  />
-                )}
-
-                <div className="chat-box" ref={chatBoxRef}>
-                  {testMsgs.length ? (
-                    testMsgs.map((m, i) => (
-                      <div key={i} className={"chat-msg " + m.role}>
-                        <div className="bubble">
-                          {m.text}
-                          {m.imageUrls && m.imageUrls.length > 0 && (
-                            <div
-                              style={{
-                                display: "flex",
-                                gap: 8,
-                                marginTop: 8,
-                                flexWrap: "wrap",
-                              }}
-                            >
-                              {m.imageUrls.slice(0, 3).map((url, j) => (
-                                <img
-                                  key={j}
-                                  src={url}
-                                  alt="Ảnh sản phẩm"
-                                  style={{
-                                    display: "block",
-                                    maxWidth: 180,
-                                    borderRadius: 8,
-                                  }}
-                                />
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    ))
-                  ) : (
-                    <EmptyState description="Chưa có tin nhắn. Gửi thử một câu nhé!" />
-                  )}
-                </div>
-
-                <Space.Compact block className="t3-chat-composer">
-                  <Input
-                    value={chatInput}
-                    onChange={(e) => setChatInput(e.target.value)}
-                    onPressEnter={sendTest}
-                    placeholder="Nhập tin nhắn thử…"
-                    disabled={chatSending}
-                  />
-                  <Button
-                    type="primary"
-                    icon={<SendOutlined />}
-                    loading={chatSending}
-                    onClick={sendTest}
-                  >
-                    {!isMobile && "Gửi"}
-                  </Button>
-                </Space.Compact>
-              </Card>
             ),
           },
           {

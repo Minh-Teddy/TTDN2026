@@ -28,6 +28,7 @@ import {
   FileTextOutlined,
   InboxOutlined,
   KeyOutlined,
+  MessageOutlined,
   PlusOutlined,
   RobotOutlined,
   SendOutlined,
@@ -846,7 +847,7 @@ export default function BotWizard() {
       {step === 3 && (
         <section className="t3-wizard-step-content">
           <div className="t3-wizard-step-heading">
-            <span><SendOutlined /></span>
+            <span><MessageOutlined /></span>
             <div>
               <Typography.Title level={4}>Chat thử</Typography.Title>
               <Typography.Text type="secondary">
